@@ -101,9 +101,24 @@ Output: a single ELF `./charon`.
 ./charon -q                  # no banner / progress, just shadow on stdout
 ./charon -v                  # show per-hit + final stats
 ./charon -r 5000             # more patience for slow systems
-./charon -t /etc/ssh/ssh_host_ecdsa_key   # different target (uses ssh-keysign lure)
+./charon -t /etc/ssh/ssh_host_ecdsa_key   # different target (uses ssh-keysign bait)
+./charon -a                  # auto-discover SUID/SGID baits if built-ins miss
+./charon -L                  # list candidate baits without trying any
 ./charon --help
 ```
+
+### Auto-discovery
+
+`--auto` walks `/usr/bin`, `/usr/sbin`, `/usr/local/{bin,sbin}`,
+`/usr/lib/openssh`, `/usr/libexec`, `/bin`, `/sbin`, finds every
+SUID/SGID regular file (excluding interactive baits like `su`,
+`sudo`, `newgrp`, `pkexec`), and tries each as a bait against the
+requested target. Per-bait budget is tight (5 rounds × 2000 inner)
+so a full scan finishes in ~10 seconds even when nothing matches.
+
+`--list-baits` is the read-only version — it enumerates the same
+candidates without firing the exploit. Useful for surveying which
+distros ship which baits.
 
 ### Exit codes
 
