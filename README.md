@@ -171,6 +171,10 @@ bare-metal Debian / Ubuntu / RHEL family installations.
   binary, adds CLI ergonomics, patched-kernel auto-detection, and
   per-distro lure fallback.
 
+## Community
+
+Questions and ideas are welcome in this project's thread in [The Abyss](https://discord.gg/TGh8Ww2acj), my Discord server for cybersecurity, geopolitics, elections and privacy.
+
 ## License
 
 Educational and authorized-defensive use only.
