@@ -177,7 +177,8 @@ Questions and ideas are welcome in this project's thread in [The Abyss](https://
 
 ## License
 
-Educational and authorized-defensive use only.
+BSD 3-Clause. See [LICENSE](LICENSE), and the disclaimer in it: this is for authorized
+security research, education and defensive testing only.
 
 ```
                         ⛵ STYX ⛵
