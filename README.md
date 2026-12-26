@@ -56,9 +56,9 @@ do_exit()
   └── exit_files()   ← fd table reaped
 ```
 
-Jann Horn flagged the FD-theft shape on lore.kernel.org in October
-2020. The fix sat in maintainer review for ~6 years before Qualys
-brought it back to the front of the queue.
+Jann Horn [flagged the FD-theft shape and proposed a patch series](https://lore.kernel.org/all/20201016024019.1882062-1-jannh@google.com/)
+on lore.kernel.org in October 2020. The fix sat in maintainer review
+for ~6 years before Qualys brought it back to the front of the queue.
 
 **Upstream fix:** [`31e62c2ebbfd`](https://github.com/torvalds/linux/commit/31e62c2ebbfdc3fe3dbdf5e02c92a9dc67087a3a)
 (Linus 2026-05-14). As of 2026-05-15 the backport has not landed in
@@ -70,7 +70,7 @@ linux-6.12.y or linux-6.6.y stable.
 |---|---|
 | linux-6.12.y (≤ 6.12.89) | ❌ vulnerable |
 | linux-6.6.y (pre-fix backport) | ❌ vulnerable |
-| mainline ≥ 6.15-rc1 | ✅ patched (`31e62c2ebbfd`) |
+| mainline ≥ 7.1-rc4 | ✅ patched (`31e62c2ebbfd`) |
 
 | Distro | Kernel | Status (2026-05-15) |
 |---|---|---|
@@ -165,11 +165,20 @@ bare-metal Debian / Ubuntu / RHEL family installations.
 
 ## Provenance
 
-- Bug discovered & disclosed by Qualys → oss-security 2026-05-15.
-- Reference PoCs by [@0xdeadbeefnetwork](https://github.com/0xdeadbeefnetwork/ssh-keysign-pwn).
-- Charon rewrites the lure-and-race loop into a single hardened
-  binary, adds CLI ergonomics, patched-kernel auto-detection, and
-  per-distro lure fallback.
+- Bug discovered & disclosed by Qualys →
+  [oss-security 2026-05-15](https://www.openwall.com/lists/oss-security/2026/05/15/2).
+- Earlier patch series by Jann Horn →
+  [linux-mm, October 2020](https://lore.kernel.org/all/20201016024019.1882062-1-jannh@google.com/).
+- Original PoCs: `ssh-keysign-pwn` by 0xdeadbeefnetwork (\_SiCk),
+  published 2026-05-14. Their repo is offline; see the
+  [archived copy](https://web.archive.org/web/20261010194154/https://github.com/0xdeadbeefnetwork/ssh-keysign-pwn)
+  or a [mirror with the original commits](https://github.com/chrismfz/ssh-keysign-pwn).
+- Charon's race loop (`hunt()` and `dump_fd()` in `charon.c`) is
+  adapted from their `chage_pwn.c`. Charon builds it into a single
+  hardened binary and adds CLI ergonomics, bait auto-discovery,
+  patched-kernel auto-detection, and per-distro lure fallback.
+- `charon-static` includes code from [musl libc](https://musl.libc.org)
+  (MIT); its notice is in [musl-COPYRIGHT.txt](musl-COPYRIGHT.txt).
 
 ## Community
 
@@ -179,6 +188,9 @@ Questions and ideas are welcome in this project's thread in [The Abyss](https://
 
 BSD 3-Clause. See [LICENSE](LICENSE), and the disclaimer in it: this is for authorized
 security research, education and defensive testing only.
+
+That license covers my own code. The race loop adapted from `ssh-keysign-pwn`, which had
+no license, and the musl code in `charon-static` stay under their authors' own terms.
 
 ```
                         ⛵ STYX ⛵

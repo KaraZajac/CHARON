@@ -31,6 +31,15 @@
  *
  * Mainline fix:  31e62c2ebbfd  (Linus, 2026-05-14)
  * Disclosure:    Qualys → oss-security 2026-05-15
+ *                https://www.openwall.com/lists/oss-security/2026/05/15/2
+ * Earlier patch: Jann Horn → linux-mm 2020-10-16
+ *                https://lore.kernel.org/all/20201016024019.1882062-1-jannh@google.com/
+ *
+ * The race loop in hunt() and the read-out in dump_fd() are adapted
+ * from chage_pwn.c in ssh-keysign-pwn by 0xdeadbeefnetwork (_SiCk),
+ * published 2026-05-14. Their repo is offline; archived copy:
+ * https://web.archive.org/web/20261010194154/https://github.com/0xdeadbeefnetwork/ssh-keysign-pwn
+ * That code stays under its author's own rights; see LICENSE.
  *
  * Educational and authorized-defensive use only.
  */
@@ -201,7 +210,10 @@ bait_present(const char *path)
     return 1;
 }
 
-/* Returns:
+/* Race loop adapted from 0xdeadbeefnetwork's chage_pwn.c; see the
+ * credits at the top of this file.
+ *
+ * Returns:
  *   0       success — file contents on stdout
  *  -ENOENT  bait not present / lacks setuid|setgid
  *  -ETIME   primitive fired but target file wasn't in the fd table

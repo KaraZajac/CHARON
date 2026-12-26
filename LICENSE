@@ -40,3 +40,18 @@ defensive testing only. By using this software, you agree that:
    root may read, such as /etc/shadow, and that this breaks the security of
    the system it runs on.
 3. The authors disclaim all liability for any misuse of this software.
+
+---
+
+THIRD-PARTY CODE
+
+The BSD 3-Clause License above covers Kara Zajac's own work. It does not
+cover the following, which stays under its authors' own terms:
+
+1. The race loop in charon.c (hunt() and dump_fd()) is adapted from
+   chage_pwn.c in ssh-keysign-pwn by 0xdeadbeefnetwork (_SiCk), published
+   2026-05-14. That repository had no license, so none is granted for that
+   code here. Archived copy:
+   https://web.archive.org/web/20261010194154/https://github.com/0xdeadbeefnetwork/ssh-keysign-pwn
+2. The prebuilt binary charon-static includes code from musl libc, under the
+   MIT license. See musl-COPYRIGHT.txt.
